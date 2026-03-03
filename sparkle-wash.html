@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sparkle Wash &mdash; Premium Car & Bike Wash | Bangalore</title>
+  <meta name="description" content="Professional car and bike washing services at your doorstep in Bangalore. Body wash, full interior-exterior cleaning, bike wash & chain lubrication." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Tokens ─────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --c-bg:       #fafafa;
+      --c-surface:  #ffffff;
+      --c-primary:  #0f62fe;
+      --c-primary-d:#0043ce;
+      --c-accent:   #00c9a7;
+      --c-dark:     #0d0d0d;
+      --c-text:     #1a1a2e;
+      --c-muted:    #6b7280;
+      --c-border:   #e5e7eb;
+      --c-tag-bg:   #eef4ff;
+      --c-tag-text: #0f62fe;
+      --c-hero-overlay: rgba(10, 10, 30, 0.72);
+      --radius:     14px;
+      --radius-sm:  8px;
+      --shadow:     0 2px 20px rgba(0,0,0,.06);
+      --shadow-lg:  0 8px 40px rgba(0,0,0,.10);
+      --ff:         'Inter', system-ui, -apple-system, sans-serif;
+      --max-w:      1140px;
+      --transition:  0.25s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--ff);
+      color: var(--c-text);
+      background: var(--c-bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* ── Nav ─────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--c-border);
+      transition: box-shadow var(--transition);
+    }
+    .nav.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,.08); }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .logo-icon {
+      width: 32px; height: 32px; background: var(--c-primary);
+      border-radius: 8px; display: grid; place-items: center;
+      color: #fff; font-size: .85rem;
+    }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: var(--c-muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--c-dark); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; border-radius: 50px; font-weight: 600;
+      font-size: .9rem; cursor: pointer; border: none;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--c-primary); color: #fff;
+    }
+    .btn-primary:hover { background: var(--c-primary-d); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(15,98,254,.35); }
+    .btn-outline {
+      background: transparent; color: var(--c-primary);
+      border: 2px solid var(--c-primary);
+    }
+    .btn-outline:hover { background: var(--c-primary); color: #fff; }
+    .btn-whatsapp {
+      background: #25d366; color: #fff;
+    }
+    .btn-whatsapp:hover { background: #1fb855; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(37,211,102,.35); }
+
+    /* ── Mobile nav ──────────────────────────────────── */
+    .hamburger {
+      display: none; background: none; border: none; cursor: pointer;
+      width: 28px; height: 20px; position: relative; z-index: 110;
+    }
+    .hamburger span {
+      display: block; width: 100%; height: 2px; background: var(--c-dark);
+      border-radius: 2px; transition: all .3s; position: absolute; left: 0;
+    }
+    .hamburger span:nth-child(1) { top: 0; }
+    .hamburger span:nth-child(2) { top: 9px; }
+    .hamburger span:nth-child(3) { top: 18px; }
+    .hamburger.open span:nth-child(1) { top: 9px; transform: rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
+
+    /* ── Hero ────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(15,98,254,.15) 0%, rgba(0,201,167,.08) 100%),
+        var(--c-bg);
+    }
+    .hero-content {
+      position: relative; z-index: 2; max-width: 640px;
+      padding: 120px 0 80px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--c-tag-bg); color: var(--c-tag-text);
+      padding: 6px 16px; border-radius: 50px; font-size: .8rem;
+      font-weight: 600; margin-bottom: 24px;
+    }
+    .hero-badge::before {
+      content: ''; width: 8px; height: 8px;
+      background: var(--c-accent); border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4rem);
+      font-weight: 900; line-height: 1.08;
+      letter-spacing: -.03em; color: var(--c-dark);
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--c-primary); }
+    .hero p {
+      font-size: 1.15rem; color: var(--c-muted);
+      max-width: 480px; margin-bottom: 36px;
+    }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-visual {
+      position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+      width: 520px; height: 520px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--c-primary), var(--c-accent));
+      opacity: .12; filter: blur(80px);
+    }
+
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 56px;
+      padding-top: 32px; border-top: 1px solid var(--c-border);
+    }
+    .stat-item h3 {
+      font-size: 1.8rem; font-weight: 800; color: var(--c-dark);
+      letter-spacing: -.02em;
+    }
+    .stat-item p { font-size: .82rem; color: var(--c-muted); font-weight: 500; }
+
+    /* ── Section Shared ──────────────────────────────── */
+    .section { padding: 100px 0; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-header .tag {
+      display: inline-block; background: var(--c-tag-bg); color: var(--c-tag-text);
+      padding: 5px 14px; border-radius: 50px; font-size: .78rem;
+      font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: 16px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800;
+      letter-spacing: -.02em; color: var(--c-dark); margin-bottom: 14px;
+    }
+    .section-header p {
+      font-size: 1.05rem; color: var(--c-muted); max-width: 540px; margin: 0 auto;
+    }
+
+    /* ── Services ─────────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      transition: all var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .service-card:hover {
+      border-color: var(--c-primary);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .service-card.featured {
+      border-color: var(--c-primary);
+      background: linear-gradient(180deg, #f0f5ff 0%, #fff 40%);
+    }
+    .service-card.featured::before {
+      content: 'Most Popular';
+      position: absolute; top: 16px; right: -32px;
+      background: var(--c-primary); color: #fff;
+      font-size: .7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .05em; padding: 4px 40px;
+      transform: rotate(45deg);
+    }
+    .service-icon {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.5rem;
+      margin-bottom: 20px;
+    }
+    .service-icon.blue { background: #eef4ff; }
+    .service-icon.green { background: #e6faf5; }
+    .service-icon.orange { background: #fff4e6; }
+    .service-card h3 {
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;
+      color: var(--c-dark);
+    }
+    .service-card .desc {
+      font-size: .92rem; color: var(--c-muted); margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .service-card .price-row {
+      display: flex; align-items: baseline; gap: 6px;
+      margin-bottom: 20px;
+    }
+    .price-row .from { font-size: .8rem; color: var(--c-muted); }
+    .price-row .amount {
+      font-size: 1.8rem; font-weight: 800; color: var(--c-dark);
+      letter-spacing: -.02em;
+    }
+    .service-card .features {
+      display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 28px;
+    }
+    .features li {
+      font-size: .88rem; color: var(--c-text);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .features li::before {
+      content: '✓'; font-weight: 700; color: var(--c-accent);
+      font-size: .9rem;
+    }
+
+    /* ── Why Us ───────────────────────────────────────── */
+    .why-section { background: var(--c-surface); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+    }
+    .why-card { text-align: center; padding: 24px 16px; }
+    .why-icon {
+      width: 64px; height: 64px; border-radius: 16px;
+      margin: 0 auto 18px; display: grid; place-items: center;
+      font-size: 1.6rem;
+    }
+    .why-icon.i1 { background: #eef4ff; }
+    .why-icon.i2 { background: #e6faf5; }
+    .why-icon.i3 { background: #fff4e6; }
+    .why-icon.i4 { background: #fce4ec; }
+    .why-card h3 {
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 8px;
+      color: var(--c-dark);
+    }
+    .why-card p { font-size: .88rem; color: var(--c-muted); }
+
+    /* ── Pricing Table ───────────────────────────────── */
+    .pricing-table {
+      background: var(--c-surface); border: 1px solid var(--c-border);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .pricing-table table {
+      width: 100%; border-collapse: collapse;
+    }
+    .pricing-table th {
+      background: var(--c-dark); color: #fff;
+      padding: 16px 20px; font-size: .82rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .05em;
+      text-align: left;
+    }
+    .pricing-table td {
+      padding: 16px 20px; border-bottom: 1px solid var(--c-border);
+      font-size: .92rem;
+    }
+    .pricing-table tr:last-child td { border-bottom: none; }
+    .pricing-table tr:hover td { background: #f8faff; }
+    .pricing-table .price-cell {
+      font-weight: 700; color: var(--c-primary);
+    }
+
+    /* ── Areas ────────────────────────────────────────── */
+    .areas-list {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 12px;
+    }
+    .area-tag {
+      background: var(--c-surface); border: 1px solid var(--c-border);
+      padding: 8px 20px; border-radius: 50px;
+      font-size: .88rem; font-weight: 500;
+      transition: all var(--transition);
+    }
+    .area-tag:hover {
+      border-color: var(--c-primary); color: var(--c-primary);
+      background: var(--c-tag-bg);
+    }
+
+    /* ── CTA Banner ──────────────────────────────────── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--c-dark) 0%, #1a1a3e 100%);
+      border-radius: var(--radius);
+      padding: 64px 48px;
+      text-align: center; color: #fff;
+    }
+    .cta-banner h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;
+      margin-bottom: 14px; letter-spacing: -.02em;
+    }
+    .cta-banner p {
+      font-size: 1.05rem; opacity: .7; margin-bottom: 32px;
+      max-width: 440px; margin-left: auto; margin-right: auto;
+    }
+    .cta-banner .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Footer ───────────────────────────────────────── */
+    .footer {
+      padding: 48px 0 32px; text-align: center;
+      border-top: 1px solid var(--c-border);
+    }
+    .footer-brand { font-weight: 800; font-size: 1.2rem; margin-bottom: 8px; }
+    .footer p { font-size: .85rem; color: var(--c-muted); }
+    .footer-links {
+      display: flex; justify-content: center; gap: 24px;
+      margin-top: 16px;
+    }
+    .footer-links a {
+      font-size: .85rem; color: var(--c-muted); font-weight: 500;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--c-primary); }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(255,255,255,.97);
+        backdrop-filter: blur(20px);
+        justify-content: center; align-items: center;
+        gap: 28px; z-index: 105;
+      }
+      .nav-links.open a { font-size: 1.2rem; color: var(--c-dark); }
+
+      .hero-content { padding: 100px 0 60px; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .stat-item h3 { font-size: 1.4rem; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .section { padding: 64px 0; }
+      .cta-banner { padding: 40px 24px; }
+
+      .pricing-table { overflow-x: auto; }
+      .pricing-table table { min-width: 560px; }
+    }
+
+    /* ── Scroll Animations ───────────────────────────── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-icon">SW</div>
+        Sparkle Wash
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#why">Why Us</a>
+        <a href="#areas">Areas</a>
+        <a href="#book" class="btn btn-primary" style="padding:10px 24px;">Book Now</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">Now Serving Bangalore</div>
+        <h1>Your Vehicle Deserves a <span>Spotless</span> Finish</h1>
+        <p>Professional car &amp; bike wash services at your doorstep. Premium products, trained crew, eco-friendly approach.</p>
+        <div class="hero-cta">
+          <a href="#book" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Book a Wash
+          </a>
+          <a href="#services" class="btn btn-outline">View Services</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>2,500+</h3>
+            <p>Happy Customers</p>
+          </div>
+          <div class="stat-item">
+            <h3>4.9 ★</h3>
+            <p>Average Rating</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Eco-Friendly</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true"></div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="tag">Our Services</span>
+        <h2>Pick the Perfect Wash</h2>
+        <p>From a quick body rinse to a full deep-clean detail &mdash; we've got every vehicle covered.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card fade-up">
+          <div class="service-icon blue">🚿</div>
+          <h3>Simple Body Wash</h3>
+          <p class="desc">Quick exterior foam wash with premium shampoo, tire dressing, and a streak-free dry.</p>
+          <div class="price-row">
+            <span class="from">from</span>
+            <span class="amount">₹299</span>
+          </div>
+          <ul class="features">
+            <li>High-pressure pre-rinse</li>
+            <li>pH-neutral foam shampoo</li>
+            <li>Tire &amp; rim cleaning</li>
+            <li>Microfiber hand dry</li>
+          </ul>
+          <a href="#book" class="btn btn-outline" style="width:100%;justify-content:center;">Book Now</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card featured fade-up">
+          <div class="service-icon green">✨</div>
+          <h3>Complete Interior &amp; Exterior</h3>
+          <p class="desc">Full inside-out treatment &mdash; dashboard polish, seat cleaning, exterior foam wash &amp; wax coat.</p>
+          <div class="price-row">
+            <span class="from">from</span>
+            <span class="amount">₹599</span>
+          </div>
+          <ul class="features">
+            <li>Everything in Body Wash</li>
+            <li>Vacuum &amp; interior wipe-down</li>
+            <li>Dashboard &amp; console polish</li>
+            <li>Seat deep-clean</li>
+            <li>Air freshener treatment</li>
+          </ul>
+          <a href="#book" class="btn btn-primary" style="width:100%;justify-content:center;">Book Now</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card fade-up">
+          <div class="service-icon orange">🏍️</div>
+          <h3>Bike Wash &amp; Chain Care</h3>
+          <p class="desc">Complete bike wash with chain degreasing, cleaning, lubrication, and alloy polishing.</p>
+          <div class="price-row">
+            <span class="from">from</span>
+            <span class="amount">₹199</span>
+          </div>
+          <ul class="features">
+            <li>Full body foam wash</li>
+            <li>Chain degreasing &amp; cleaning</li>
+            <li>Professional chain lubrication</li>
+            <li>Alloy &amp; spoke polishing</li>
+          </ul>
+          <a href="#book" class="btn btn-outline" style="width:100%;justify-content:center;">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Breakdown -->
+  <section class="section" id="pricing" style="background: var(--c-surface);">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="tag">Transparent Pricing</span>
+        <h2>No Hidden Charges</h2>
+        <p>Pricing varies by vehicle size. Pick your ride &mdash; see the cost instantly.</p>
+      </div>
+
+      <div class="pricing-table fade-up">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Hatchback</th>
+              <th>Sedan</th>
+              <th>SUV</th>
+              <th>Bike</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Simple Body Wash</strong></td>
+              <td class="price-cell">₹299</td>
+              <td class="price-cell">₹399</td>
+              <td class="price-cell">₹499</td>
+              <td style="color:var(--c-muted);">—</td>
+            </tr>
+            <tr>
+              <td><strong>Complete Interior + Exterior</strong></td>
+              <td class="price-cell">₹599</td>
+              <td class="price-cell">₹749</td>
+              <td class="price-cell">₹899</td>
+              <td style="color:var(--c-muted);">—</td>
+            </tr>
+            <tr>
+              <td><strong>Bike Wash</strong></td>
+              <td style="color:var(--c-muted);">—</td>
+              <td style="color:var(--c-muted);">—</td>
+              <td style="color:var(--c-muted);">—</td>
+              <td class="price-cell">₹199</td>
+            </tr>
+            <tr>
+              <td><strong>Bike + Chain Clean &amp; Lube</strong></td>
+              <td style="color:var(--c-muted);">—</td>
+              <td style="color:var(--c-muted);">—</td>
+              <td style="color:var(--c-muted);">—</td>
+              <td class="price-cell">₹349</td>
+            </tr>
+            <tr>
+              <td><strong>Monthly Subscription</strong><br><span style="font-size:.8rem;color:var(--c-muted);">Alternate day exterior + weekly interior</span></td>
+              <td class="price-cell">₹999/mo</td>
+              <td class="price-cell">₹1,299/mo</td>
+              <td class="price-cell">₹1,499/mo</td>
+              <td class="price-cell">₹599/mo</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="section why-section" id="why">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="tag">Why Sparkle Wash</span>
+        <h2>Built Different</h2>
+        <p>We obsess over the details so your vehicle always looks showroom-fresh.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card fade-up">
+          <div class="why-icon i1">🏠</div>
+          <h3>Doorstep Service</h3>
+          <p>We come to you &mdash; home, office, or parking. Zero hassle.</p>
+        </div>
+        <div class="why-card fade-up">
+          <div class="why-icon i2">🌿</div>
+          <h3>Eco-Friendly</h3>
+          <p>Biodegradable products and water-saving techniques that protect the planet.</p>
+        </div>
+        <div class="why-card fade-up">
+          <div class="why-icon i3">⏱️</div>
+          <h3>Quick Turnaround</h3>
+          <p>Body wash in 20 min, full detail in under an hour. Your time matters.</p>
+        </div>
+        <div class="why-card fade-up">
+          <div class="why-icon i4">💎</div>
+          <h3>Premium Products</h3>
+          <p>We use only top-grade shampoos, waxes, and microfiber cloths. No shortcuts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Areas -->
+  <section class="section" id="areas">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="tag">Coverage</span>
+        <h2>Serving All of Bangalore</h2>
+        <p>We cover major areas across the city with plans to expand rapidly.</p>
+      </div>
+
+      <div class="areas-list fade-up">
+        <span class="area-tag">Koramangala</span>
+        <span class="area-tag">HSR Layout</span>
+        <span class="area-tag">Indiranagar</span>
+        <span class="area-tag">Whitefield</span>
+        <span class="area-tag">Electronic City</span>
+        <span class="area-tag">Marathahalli</span>
+        <span class="area-tag">Jayanagar</span>
+        <span class="area-tag">JP Nagar</span>
+        <span class="area-tag">Banashankari</span>
+        <span class="area-tag">BTM Layout</span>
+        <span class="area-tag">Sarjapur Road</span>
+        <span class="area-tag">Hebbal</span>
+        <span class="area-tag">Yelahanka</span>
+        <span class="area-tag">Rajajinagar</span>
+        <span class="area-tag">Malleshwaram</span>
+        <span class="area-tag">Bellandur</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="book">
+    <div class="container">
+      <div class="cta-banner fade-up">
+        <h2>Ready for a Sparkling Ride?</h2>
+        <p>Book your wash in under 30 seconds. We'll be at your doorstep on time.</p>
+        <div class="btn-group">
+          <a href="https://wa.me/919876543210?text=Hi%20Sparkle%20Wash!%20I%20want%20to%20book%20a%20wash." class="btn btn-whatsapp" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Book via WhatsApp
+          </a>
+          <a href="tel:+919876543210" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Call Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">Sparkle Wash</div>
+      <p>&copy; 2026 Sparkle Wash. All rights reserved. Bangalore, India.</p>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#areas">Service Areas</a>
+        <a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const nav = document.getElementById('nav');
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+
+      window.addEventListener('scroll', function () {
+        nav.classList.toggle('scrolled', window.scrollY > 10);
+      });
+
+      hamburger.addEventListener('click', function () {
+        hamburger.classList.toggle('open');
+        navLinks.classList.toggle('open');
+      });
+
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          hamburger.classList.remove('open');
+          navLinks.classList.remove('open');
+        });
+      });
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      document.querySelectorAll('.fade-up').forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>

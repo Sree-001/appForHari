@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Phonics Fun - Learn to Read!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/party-js@latest/bundle/party.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        candy: { pink: '#FF78C4', purple: '#B47AEA', blue: '#78BEFF', green: '#6CD4A8', yellow: '#FFD166', orange: '#FFB07A', red: '#FF7E7E', mint: '#A8F0E0' },
+        bg: '#FFF5FB',
+        card: '#FFFFFF',
+        txt: { DEFAULT: '#4A3560', light: '#8B7DA0' },
+        success: { DEFAULT: '#6CD4A8', light: '#B8F0D8' },
+        locked: '#D4CCE0'
+      },
+      fontFamily: {
+        fun: ['"Baloo 2"', 'cursive', 'system-ui']
+      },
+      borderRadius: { bubble: '24px', pill: '50px' },
+      animation: {
+        fadeIn: 'fadeIn 0.35s ease',
+        bounceIn: 'bounceIn 0.5s cubic-bezier(0.34,1.56,0.64,1)',
+        wiggle: 'wiggle 0.6s ease-in-out',
+        float: 'float 3s ease-in-out infinite',
+        pulse2: 'pulse2 2s ease-in-out infinite',
+        shake: 'shake 0.4s',
+        pop: 'pop 0.3s cubic-bezier(0.34,1.56,0.64,1)',
+        twinkle: 'twinkle 2s ease-in-out infinite',
+        sway: 'sway 4s ease-in-out infinite'
+      },
+      keyframes: {
+        fadeIn: {
+          from: { opacity: '0', transform: 'translateY(12px)' },
+          to: { opacity: '1', transform: 'translateY(0)' }
+        },
+        bounceIn: {
+          '0%': { opacity: '0', transform: 'scale(0.3)' },
+          '50%': { transform: 'scale(1.08)' },
+          '70%': { transform: 'scale(0.95)' },
+          '100%': { opacity: '1', transform: 'scale(1)' }
+        },
+        wiggle: {
+          '0%, 100%': { transform: 'rotate(0deg)' },
+          '25%': { transform: 'rotate(-8deg)' },
+          '75%': { transform: 'rotate(8deg)' }
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-8px)' }
+        },
+        pulse2: {
+          '0%, 100%': { transform: 'scale(1)' },
+          '50%': { transform: 'scale(1.05)' }
+        },
+        shake: {
+          '0%, 100%': { transform: 'translateX(0)' },
+          '25%': { transform: 'translateX(-6px)' },
+          '75%': { transform: 'translateX(6px)' }
+        },
+        pop: {
+          '0%': { transform: 'scale(0.8)', opacity: '0.5' },
+          '100%': { transform: 'scale(1)', opacity: '1' }
+        },
+        twinkle: {
+          '0%, 100%': { opacity: '0.3', transform: 'scale(0.8)' },
+          '50%': { opacity: '1', transform: 'scale(1.2)' }
+        },
+        sway: {
+          '0%, 100%': { transform: 'rotate(-3deg)' },
+          '50%': { transform: 'rotate(3deg)' }
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .grad-hero { background: linear-gradient(135deg, #FF78C4, #B47AEA, #78BEFF); }
+  .grad-header { background: linear-gradient(135deg, #B47AEA, #FF78C4); }
+  .grad-speak { background: linear-gradient(135deg, #FF78C4, #FFB07A); }
+  .grad-btn { background: linear-gradient(135deg, #B47AEA, #FF78C4); }
+  .grad-btn2 { background: linear-gradient(135deg, #6CD4A8, #78BEFF); }
+  .grad-progress { background: linear-gradient(90deg, #FFD166, #FF78C4, #B47AEA); }
+  .grad-letter { background: linear-gradient(135deg, #B47AEA, #78BEFF); }
+  .grad-wb { background: linear-gradient(135deg, #FF78C4, #B47AEA); }
+
+  .ex-highlight {
+    display: inline;
+    color: #FF78C4;
+    font-weight: 800;
+    text-decoration: underline wavy #FFB07A;
+    text-underline-offset: 3px;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(circle, #B47AEA15 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  .card-cute {
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 6px 20px rgba(180, 122, 234, 0.12), 0 2px 6px rgba(255, 120, 196, 0.08);
+  }
+
+  .card-cute:active { transform: scale(0.96); }
+
+  .btn-cute {
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s;
+    font-family: 'Baloo 2', cursive;
+  }
+  .btn-cute:active { transform: scale(0.92); }
+
+  .floating-deco {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.15;
+    font-size: 1.5rem;
+  }
+</style>
+</head>
+<body class="font-fun bg-bg text-txt min-h-dvh overflow-x-hidden">
+
+<!-- ═══════════════ HOME SCREEN ═══════════════ -->
+<div id="home-screen" class="screen active min-h-dvh pb-10 animate-fadeIn">
+  <div class="grad-hero text-white py-10 px-6 text-center rounded-b-[40px] relative overflow-hidden">
+    <div class="floating-deco animate-float top-3 left-4 text-3xl" style="animation-delay:0s">⭐</div>
+    <div class="floating-deco animate-float top-8 right-6 text-2xl" style="animation-delay:1s">🌟</div>
+    <div class="floating-deco animate-sway bottom-4 left-10 text-2xl" style="animation-delay:0.5s">✨</div>
+    <div class="floating-deco animate-float bottom-3 right-12 text-3xl" style="animation-delay:1.5s">🦋</div>
+    <div class="text-7xl mb-2 animate-float" id="home-mascot">🐣</div>
+    <h1 class="text-4xl font-extrabold drop-shadow-lg">Phonics Fun!</h1>
+    <p class="text-lg opacity-90 mt-1" style="text-shadow:0 1px 4px rgba(0,0,0,0.15)">Learn to read with sounds & words</p>
+    <div class="mt-3 text-sm opacity-75 animate-pulse2">Tap a phase to start learning!</div>
+  </div>
+
+  <div class="mx-5 -mt-5 relative z-10 card-cute p-5">
+    <h3 class="text-sm text-txt-light mb-2 font-semibold flex items-center gap-1.5">🌈 Your Adventure</h3>
+    <div class="bg-purple-100 rounded-full h-4 overflow-hidden">
+      <div class="grad-progress h-full rounded-full transition-all duration-700" id="overall-progress" style="width:0%"></div>
+    </div>
+    <div class="text-right text-xs text-candy-purple font-bold mt-1" id="overall-progress-text">0% Complete</div>
+  </div>
+
+  <div class="px-5 pt-5">
+    <h2 class="text-lg text-txt-light font-bold mb-3 flex items-center gap-2">🗺️ Learning Phases</h2>
+    <div id="phases-container"></div>
+  </div>
+
+  <div class="mt-8 text-center">
+    <button onclick="resetProgress()" class="bg-transparent border border-locked text-locked px-5 py-2 rounded-full text-xs cursor-pointer hover:opacity-70 transition-opacity font-fun">Reset All Progress</button>
+  </div>
+</div>
+
+<!-- ═══════════════ PHASE SCREEN ═══════════════ -->
+<div id="phase-screen" class="screen min-h-dvh pb-10 bg-dots animate-fadeIn">
+  <div class="grad-header text-white p-5 text-center sticky top-0 z-50 shadow-lg shadow-candy-purple/20 rounded-b-[20px]">
+    <div class="flex items-center justify-between">
+      <button class="bg-white/20 active:bg-white/35 border-none text-white w-11 h-11 rounded-full text-xl cursor-pointer flex items-center justify-center transition-colors" onclick="goHome()" aria-label="Go back">←</button>
+      <span class="text-lg font-bold" id="phase-title"></span>
+      <div class="w-11"></div>
+    </div>
+  </div>
+  <div class="p-5" id="phase-content"></div>
+</div>
+
+<!-- ═══════════════ LESSON SCREEN ═══════════════ -->
+<div id="lesson-screen" class="screen min-h-dvh pb-10 bg-dots animate-fadeIn">
+  <div class="grad-header text-white p-5 text-center sticky top-0 z-50 shadow-lg shadow-candy-purple/20 rounded-b-[20px]">
+    <div class="flex items-center justify-between">
+      <button class="bg-white/20 active:bg-white/35 border-none text-white w-11 h-11 rounded-full text-xl cursor-pointer flex items-center justify-center transition-colors" onclick="goBackToPhase()" aria-label="Go back">←</button>
+      <span class="text-lg font-bold" id="lesson-title"></span>
+      <div class="w-11"></div>
+    </div>
+  </div>
+  <div class="p-5 text-center" id="lesson-area"></div>
+</div>
+
+<!-- ═══════════════ QUIZ SCREEN ═══════════════ -->
+<div id="quiz-screen" class="screen min-h-dvh pb-10 bg-dots animate-fadeIn">
+  <div class="grad-header text-white p-5 text-center sticky top-0 z-50 shadow-lg shadow-candy-purple/20 rounded-b-[20px]">
+    <div class="flex items-center justify-between">
+      <button class="bg-white/20 active:bg-white/35 border-none text-white w-11 h-11 rounded-full text-xl cursor-pointer flex items-center justify-center transition-colors" onclick="goBackToPhase()" aria-label="Go back">←</button>
+      <span class="text-lg font-bold">🧠 Quiz Time!</span>
+      <div class="w-11"></div>
+    </div>
+  </div>
+  <div class="p-5" id="quiz-area"></div>
+</div>
+
+<!-- ═══════════════ RESULT SCREEN ═══════════════ -->
+<div id="result-screen" class="screen min-h-dvh pb-10 bg-dots animate-fadeIn">
+  <div class="px-5 py-10 text-center min-h-[80dvh] flex flex-col justify-center items-center" id="result-area"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   CUTE ENCOURAGEMENT MESSAGES
+   ═══════════════════════════════════════════════════ */
+const CHEERS = [
+  "You're doing amazing! 🌟",
+  "Super star reader! ⭐",
+  "Keep it up, champ! 💪",
+  "Wow, so smart! 🧠",
+  "Yay, you got it! 🎉",
+  "Fantastic work! 🌈",
+  "You rock! 🎸",
+  "Brilliant job! ✨"
+];
+function randomCheer() { return CHEERS[Math.floor(Math.random() * CHEERS.length)]; }
+
+const MASCOTS = ['🐣', '🐰', '🦊', '🐼', '🦋', '🐸', '🐱', '🦄', '🐶', '🐝'];
+function randomMascot() { return MASCOTS[Math.floor(Math.random() * MASCOTS.length)]; }
+
+setInterval(() => {
+  const el = document.getElementById('home-mascot');
+  if (el) el.textContent = randomMascot();
+}, 3000);
+
+
+/* ═══════════════════════════════════════════════════
+   PARTY.JS HELPERS
+   ═══════════════════════════════════════════════════ */
+function partySparkle(el) {
+  if (typeof party !== 'undefined') {
+    party.sparkles(el, { count: party.variation.range(8, 15), size: party.variation.range(0.6, 1.2), speed: party.variation.range(100, 300) });
+  }
+}
+
+function partyConfettiScreen() {
+  if (typeof party !== 'undefined') {
+    party.confetti(document.body, { count: party.variation.range(60, 100), spread: 70, size: party.variation.range(0.8, 1.6) });
+  }
+}
+
+function partyConfettiEl(el) {
+  if (typeof party !== 'undefined') {
+    party.confetti(el, { count: party.variation.range(20, 40), spread: 40, size: party.variation.range(0.6, 1.2) });
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   DATA — All 7 Phases
+   ═══════════════════════════════════════════════════ */
+const PHASES = [
+  {
+    id: 'phase-1',
+    title: 'Phase 1: Alphabet Sounds',
+    desc: 'Learn the sound each letter makes',
+    icon: '🔤',
+    color: '#B47AEA',
+    chapters: buildAlphabetChapters()
+  },
+  {
+    id: 'phase-2',
+    title: 'Phase 2: Short Vowel CVC',
+    desc: 'Three-letter words: consonant-vowel-consonant',
+    icon: '🧩',
+    color: '#6CD4A8',
+    chapters: [
+      { id: 'cvc-a', title: 'Short A words', items: [
+        { text: 'cat', emoji: '🐱', hindi: 'बिल्ली', highlight: [1] },
+        { text: 'bat', emoji: '🏏', hindi: 'बल्ला', highlight: [1] },
+        { text: 'van', emoji: '🚐', hindi: 'वैन', highlight: [1] },
+        { text: 'map', emoji: '🗺️', hindi: 'नक्शा', highlight: [1] },
+        { text: 'jam', emoji: '🫙', hindi: 'जैम', highlight: [1] },
+        { text: 'hat', emoji: '🎩', hindi: 'टोपी', highlight: [1] }
+      ]},
+      { id: 'cvc-e', title: 'Short E words', items: [
+        { text: 'hen', emoji: '🐔', hindi: 'मुर्गी', highlight: [1] },
+        { text: 'pen', emoji: '🖊️', hindi: 'कलम', highlight: [1] },
+        { text: 'bed', emoji: '🛏️', hindi: 'बिस्तर', highlight: [1] },
+        { text: 'net', emoji: '🥅', hindi: 'जाल', highlight: [1] },
+        { text: 'red', emoji: '🔴', hindi: 'लाल', highlight: [1] },
+        { text: 'ten', emoji: '🔟', hindi: 'दस', highlight: [1] }
+      ]},
+      { id: 'cvc-i', title: 'Short I words', items: [
+        { text: 'pin', emoji: '📌', hindi: 'पिन', highlight: [1] },
+        { text: 'bin', emoji: '🗑️', hindi: 'डिब्बा', highlight: [1] },
+        { text: 'sit', emoji: '🪑', hindi: 'बैठो', highlight: [1] },
+        { text: 'dig', emoji: '⛏️', hindi: 'खोदो', highlight: [1] },
+        { text: 'kid', emoji: '🧒', hindi: 'बच्चा', highlight: [1] },
+        { text: 'fig', emoji: '🫒', hindi: 'अंजीर', highlight: [1] }
+      ]},
+      { id: 'cvc-o', title: 'Short O words', items: [
+        { text: 'dog', emoji: '🐶', hindi: 'कुत्ता', highlight: [1] },
+        { text: 'pot', emoji: '🍲', hindi: 'बर्तन', highlight: [1] },
+        { text: 'hot', emoji: '🔥', hindi: 'गरम', highlight: [1] },
+        { text: 'log', emoji: '🪵', hindi: 'लकड़ी', highlight: [1] },
+        { text: 'cot', emoji: '🛏️', hindi: 'खाट', highlight: [1] },
+        { text: 'fox', emoji: '🦊', hindi: 'लोमड़ी', highlight: [1] }
+      ]},
+      { id: 'cvc-u', title: 'Short U words', items: [
+        { text: 'bus', emoji: '🚌', hindi: 'बस', highlight: [1] },
+        { text: 'cup', emoji: '☕', hindi: 'कप', highlight: [1] },
+        { text: 'sun', emoji: '☀️', hindi: 'सूरज', highlight: [1] },
+        { text: 'nut', emoji: '🥜', hindi: 'अखरोट', highlight: [1] },
+        { text: 'bug', emoji: '🐛', hindi: 'कीड़ा', highlight: [1] },
+        { text: 'hug', emoji: '🤗', hindi: 'गले लगाना', highlight: [1] }
+      ]}
+    ]
+  },
+  {
+    id: 'phase-3',
+    title: 'Phase 3: Consonant Blends',
+    desc: 'Two consonants blended together',
+    icon: '🔗',
+    color: '#FFB07A',
+    chapters: [
+      { id: 'bl-l', title: 'L-Blends', items: [
+        { blend: 'bl', word: 'black', emoji: '⬛' },
+        { blend: 'cl', word: 'clap', emoji: '👏' },
+        { blend: 'fl', word: 'flag', emoji: '🏴' },
+        { blend: 'gl', word: 'glass', emoji: '🥛' },
+        { blend: 'pl', word: 'play', emoji: '🎮' },
+        { blend: 'sl', word: 'sleep', emoji: '😴' }
+      ]},
+      { id: 'bl-r', title: 'R-Blends', items: [
+        { blend: 'br', word: 'bread', emoji: '🍞' },
+        { blend: 'cr', word: 'crab', emoji: '🦀' },
+        { blend: 'dr', word: 'drum', emoji: '🥁' },
+        { blend: 'fr', word: 'frog', emoji: '🐸' },
+        { blend: 'gr', word: 'green', emoji: '💚' },
+        { blend: 'tr', word: 'train', emoji: '🚆' },
+        { blend: 'pr', word: 'pray', emoji: '🙏' }
+      ]},
+      { id: 'bl-s', title: 'S-Blends', items: [
+        { blend: 'sm', word: 'smile', emoji: '😊' },
+        { blend: 'sn', word: 'snake', emoji: '🐍' },
+        { blend: 'sp', word: 'spoon', emoji: '🥄' },
+        { blend: 'st', word: 'star', emoji: '⭐' },
+        { blend: 'sw', word: 'swim', emoji: '🏊' },
+        { blend: 'sc', word: 'school', emoji: '🏫' }
+      ]}
+    ]
+  },
+  {
+    id: 'phase-4',
+    title: 'Phase 4: Digraphs',
+    desc: 'Two letters making one new sound',
+    icon: '🎵',
+    color: '#FFD166',
+    chapters: [
+      { id: 'dg-sh', title: 'SH Sound', items: [
+        { digraph: 'sh', word: 'ship', emoji: '🚢', hindi: 'जहाज' },
+        { digraph: 'sh', word: 'shop', emoji: '🏪', hindi: 'दुकान' },
+        { digraph: 'sh', word: 'fish', emoji: '🐟', hindi: 'मछली' },
+        { digraph: 'sh', word: 'shoe', emoji: '👟', hindi: 'जूता' },
+        { digraph: 'sh', word: 'shell', emoji: '🐚', hindi: 'सीप' }
+      ]},
+      { id: 'dg-ch', title: 'CH Sound', items: [
+        { digraph: 'ch', word: 'chair', emoji: '🪑', hindi: 'कुर्सी' },
+        { digraph: 'ch', word: 'chapati', emoji: '🫓', hindi: 'चपाती' },
+        { digraph: 'ch', word: 'cheese', emoji: '🧀', hindi: 'पनीर' },
+        { digraph: 'ch', word: 'cherry', emoji: '🍒', hindi: 'चेरी' },
+        { digraph: 'ch', word: 'chalk', emoji: '🖍️', hindi: 'चॉक' }
+      ]},
+      { id: 'dg-th', title: 'TH Sound', items: [
+        { digraph: 'th', word: 'three', emoji: '3️⃣', hindi: 'तीन' },
+        { digraph: 'th', word: 'thin', emoji: '📏', hindi: 'पतला' },
+        { digraph: 'th', word: 'this', emoji: '👉', hindi: 'यह' },
+        { digraph: 'th', word: 'that', emoji: '👈', hindi: 'वह' },
+        { digraph: 'th', word: 'bath', emoji: '🛁', hindi: 'नहाना' }
+      ]},
+      { id: 'dg-wh', title: 'WH Sound', items: [
+        { digraph: 'wh', word: 'whale', emoji: '🐋', hindi: 'व्हेल' },
+        { digraph: 'wh', word: 'wheel', emoji: '☸️', hindi: 'पहिया' },
+        { digraph: 'wh', word: 'white', emoji: '⬜', hindi: 'सफ़ेद' },
+        { digraph: 'wh', word: 'when', emoji: '⏰', hindi: 'कब' },
+        { digraph: 'wh', word: 'where', emoji: '📍', hindi: 'कहाँ' }
+      ]},
+      { id: 'dg-ph', title: 'PH & CK Sounds', items: [
+        { digraph: 'ph', word: 'phone', emoji: '📱', hindi: 'फोन' },
+        { digraph: 'ph', word: 'photo', emoji: '📸', hindi: 'फोटो' },
+        { digraph: 'ck', word: 'clock', emoji: '🕐', hindi: 'घड़ी' },
+        { digraph: 'ck', word: 'duck', emoji: '🦆', hindi: 'बतख' },
+        { digraph: 'ck', word: 'kick', emoji: '⚽', hindi: 'लात' }
+      ]}
+    ]
+  },
+  {
+    id: 'phase-5',
+    title: 'Phase 5: Long Vowels',
+    desc: 'Magic-e and vowel team patterns',
+    icon: '✨',
+    color: '#FF78C4',
+    chapters: [
+      { id: 'lv-magic-e', title: 'Magic E', items: [
+        { pattern: 'a_e', word: 'cake', emoji: '🎂', hindi: 'केक' },
+        { pattern: 'a_e', word: 'lake', emoji: '🏞️', hindi: 'झील' },
+        { pattern: 'i_e', word: 'bike', emoji: '🚲', hindi: 'साइकिल' },
+        { pattern: 'i_e', word: 'kite', emoji: '🪁', hindi: 'पतंग' },
+        { pattern: 'o_e', word: 'rope', emoji: '🪢', hindi: 'रस्सी' },
+        { pattern: 'o_e', word: 'nose', emoji: '👃', hindi: 'नाक' },
+        { pattern: 'u_e', word: 'cube', emoji: '🧊', hindi: 'घन' },
+        { pattern: 'u_e', word: 'tune', emoji: '🎶', hindi: 'धुन' }
+      ]},
+      { id: 'lv-ai-ay', title: 'AI & AY Teams', items: [
+        { pattern: 'ai', word: 'rain', emoji: '🌧️', hindi: 'बारिश' },
+        { pattern: 'ai', word: 'train', emoji: '🚆', hindi: 'ट्रेन' },
+        { pattern: 'ai', word: 'mail', emoji: '📬', hindi: 'डाक' },
+        { pattern: 'ay', word: 'play', emoji: '🎮', hindi: 'खेलो' },
+        { pattern: 'ay', word: 'day', emoji: '🌤️', hindi: 'दिन' },
+        { pattern: 'ay', word: 'say', emoji: '💬', hindi: 'कहो' }
+      ]},
+      { id: 'lv-ee-ea', title: 'EE & EA Teams', items: [
+        { pattern: 'ee', word: 'tree', emoji: '🌳', hindi: 'पेड़' },
+        { pattern: 'ee', word: 'bee', emoji: '🐝', hindi: 'मधुमक्खी' },
+        { pattern: 'ee', word: 'feet', emoji: '🦶', hindi: 'पैर' },
+        { pattern: 'ea', word: 'tea', emoji: '🍵', hindi: 'चाय' },
+        { pattern: 'ea', word: 'read', emoji: '📖', hindi: 'पढ़ो' },
+        { pattern: 'ea', word: 'sea', emoji: '🌊', hindi: 'समुद्र' }
+      ]},
+      { id: 'lv-oa-oe', title: 'OA & OE Teams', items: [
+        { pattern: 'oa', word: 'boat', emoji: '⛵', hindi: 'नाव' },
+        { pattern: 'oa', word: 'road', emoji: '🛣️', hindi: 'सड़क' },
+        { pattern: 'oa', word: 'goat', emoji: '🐐', hindi: 'बकरी' },
+        { pattern: 'oe', word: 'toe', emoji: '🦶', hindi: 'पैर की उंगली' },
+        { pattern: 'oe', word: 'doe', emoji: '🦌', hindi: 'हिरणी' }
+      ]}
+    ]
+  },
+  {
+    id: 'phase-6',
+    title: 'Phase 6: R-Controlled Vowels',
+    desc: 'Bossy R changes the vowel sound',
+    icon: '🦁',
+    color: '#FF7E7E',
+    chapters: [
+      { id: 'rc-ar', title: 'AR Sound', items: [
+        { pattern: 'ar', word: 'car', emoji: '🚗', hindi: 'गाड़ी' },
+        { pattern: 'ar', word: 'star', emoji: '⭐', hindi: 'तारा' },
+        { pattern: 'ar', word: 'jar', emoji: '🫙', hindi: 'जार' },
+        { pattern: 'ar', word: 'park', emoji: '🏞️', hindi: 'पार्क' },
+        { pattern: 'ar', word: 'farm', emoji: '🌾', hindi: 'खेत' }
+      ]},
+      { id: 'rc-or', title: 'OR Sound', items: [
+        { pattern: 'or', word: 'horse', emoji: '🐴', hindi: 'घोड़ा' },
+        { pattern: 'or', word: 'corn', emoji: '🌽', hindi: 'मक्का' },
+        { pattern: 'or', word: 'fort', emoji: '🏰', hindi: 'किला' },
+        { pattern: 'or', word: 'storm', emoji: '⛈️', hindi: 'तूफान' },
+        { pattern: 'or', word: 'morning', emoji: '🌅', hindi: 'सुबह' }
+      ]},
+      { id: 'rc-er-ir-ur', title: 'ER, IR, UR Sounds', items: [
+        { pattern: 'er', word: 'her', emoji: '👩', hindi: 'उसकी' },
+        { pattern: 'er', word: 'flower', emoji: '🌸', hindi: 'फूल' },
+        { pattern: 'ir', word: 'bird', emoji: '🐦', hindi: 'चिड़िया' },
+        { pattern: 'ir', word: 'girl', emoji: '👧', hindi: 'लड़की' },
+        { pattern: 'ur', word: 'turtle', emoji: '🐢', hindi: 'कछुआ' },
+        { pattern: 'ur', word: 'nurse', emoji: '👩‍⚕️', hindi: 'नर्स' }
+      ]}
+    ]
+  },
+  {
+    id: 'phase-7',
+    title: 'Phase 7: Diphthongs',
+    desc: 'Sliding vowel sounds',
+    icon: '🌈',
+    color: '#78BEFF',
+    chapters: [
+      { id: 'dp-oi-oy', title: 'OI & OY Sounds', items: [
+        { pattern: 'oi', word: 'coin', emoji: '🪙', hindi: 'सिक्का' },
+        { pattern: 'oi', word: 'oil', emoji: '🛢️', hindi: 'तेल' },
+        { pattern: 'oi', word: 'boil', emoji: '🫕', hindi: 'उबालो' },
+        { pattern: 'oy', word: 'boy', emoji: '👦', hindi: 'लड़का' },
+        { pattern: 'oy', word: 'toy', emoji: '🧸', hindi: 'खिलौना' },
+        { pattern: 'oy', word: 'joy', emoji: '😁', hindi: 'खुशी' }
+      ]},
+      { id: 'dp-ou-ow', title: 'OU & OW Sounds', items: [
+        { pattern: 'ou', word: 'cloud', emoji: '☁️', hindi: 'बादल' },
+        { pattern: 'ou', word: 'house', emoji: '🏠', hindi: 'घर' },
+        { pattern: 'ou', word: 'mouse', emoji: '🐭', hindi: 'चूहा' },
+        { pattern: 'ow', word: 'cow', emoji: '🐄', hindi: 'गाय' },
+        { pattern: 'ow', word: 'flower', emoji: '🌻', hindi: 'फूल' },
+        { pattern: 'ow', word: 'town', emoji: '🏘️', hindi: 'कस्बा' }
+      ]},
+      { id: 'dp-oo-ew', title: 'OO & EW Sounds', items: [
+        { pattern: 'oo', word: 'moon', emoji: '🌙', hindi: 'चाँद' },
+        { pattern: 'oo', word: 'spoon', emoji: '🥄', hindi: 'चम्मच' },
+        { pattern: 'oo', word: 'book', emoji: '📖', hindi: 'किताब' },
+        { pattern: 'oo', word: 'food', emoji: '🍱', hindi: 'खाना' },
+        { pattern: 'ew', word: 'new', emoji: '🆕', hindi: 'नया' },
+        { pattern: 'ew', word: 'dew', emoji: '💧', hindi: 'ओस' }
+      ]},
+      { id: 'dp-au-aw', title: 'AU & AW Sounds', items: [
+        { pattern: 'au', word: 'auto', emoji: '🛺', hindi: 'ऑटो' },
+        { pattern: 'au', word: 'sauce', emoji: '🥫', hindi: 'सॉस' },
+        { pattern: 'au', word: 'August', emoji: '📅', hindi: 'अगस्त' },
+        { pattern: 'aw', word: 'draw', emoji: '🎨', hindi: 'चित्र बनाओ' },
+        { pattern: 'aw', word: 'paw', emoji: '🐾', hindi: 'पंजा' },
+        { pattern: 'aw', word: 'saw', emoji: '🪚', hindi: 'देखा' }
+      ]}
+    ]
+  }
+];
+
+function buildAlphabetChapters() {
+  const data = {
+    a: { sound: 'ah', words: [{ text:'apple', emoji:'🍎', hindi:'सेब' }, { text:'ant', emoji:'🐜', hindi:'चींटी' }, { text:'aam', emoji:'🥭', hindi:'आम' }] },
+    b: { sound: 'buh', words: [{ text:'ball', emoji:'⚽', hindi:'गेंद' }, { text:'bus', emoji:'🚌', hindi:'बस' }, { text:'book', emoji:'📖', hindi:'किताब' }] },
+    c: { sound: 'kuh', words: [{ text:'cat', emoji:'🐱', hindi:'बिल्ली' }, { text:'car', emoji:'🚗', hindi:'गाड़ी' }, { text:'cup', emoji:'☕', hindi:'कप' }] },
+    d: { sound: 'duh', words: [{ text:'dog', emoji:'🐶', hindi:'कुत्ता' }, { text:'dosa', emoji:'🫓', hindi:'डोसा' }, { text:'drum', emoji:'🥁', hindi:'ढोल' }] },
+    e: { sound: 'eh', words: [{ text:'egg', emoji:'🥚', hindi:'अंडा' }, { text:'elephant', emoji:'🐘', hindi:'हाथी' }, { text:'ear', emoji:'👂', hindi:'कान' }] },
+    f: { sound: 'fuh', words: [{ text:'fish', emoji:'🐟', hindi:'मछली' }, { text:'fan', emoji:'🪭', hindi:'पंखा' }, { text:'frog', emoji:'🐸', hindi:'मेंढक' }] },
+    g: { sound: 'guh', words: [{ text:'goat', emoji:'🐐', hindi:'बकरी' }, { text:'girl', emoji:'👧', hindi:'लड़की' }, { text:'grapes', emoji:'🍇', hindi:'अंगूर' }] },
+    h: { sound: 'huh', words: [{ text:'hat', emoji:'🎩', hindi:'टोपी' }, { text:'house', emoji:'🏠', hindi:'घर' }, { text:'hen', emoji:'🐔', hindi:'मुर्गी' }] },
+    i: { sound: 'ih', words: [{ text:'igloo', emoji:'🏔️', hindi:'इग्लू' }, { text:'ink', emoji:'🖋️', hindi:'स्याही' }, { text:'ice', emoji:'🧊', hindi:'बर्फ' }] },
+    j: { sound: 'juh', words: [{ text:'jug', emoji:'🫗', hindi:'जग' }, { text:'jam', emoji:'🫙', hindi:'जैम' }, { text:'jungle', emoji:'🌴', hindi:'जंगल' }] },
+    k: { sound: 'kuh', words: [{ text:'kite', emoji:'🪁', hindi:'पतंग' }, { text:'king', emoji:'🤴', hindi:'राजा' }, { text:'key', emoji:'🔑', hindi:'चाबी' }] },
+    l: { sound: 'luh', words: [{ text:'lion', emoji:'🦁', hindi:'शेर' }, { text:'lamp', emoji:'💡', hindi:'दीपक' }, { text:'leaf', emoji:'🍃', hindi:'पत्ता' }] },
+    m: { sound: 'muh', words: [{ text:'mango', emoji:'🥭', hindi:'आम' }, { text:'moon', emoji:'🌙', hindi:'चाँद' }, { text:'monkey', emoji:'🐒', hindi:'बंदर' }] },
+    n: { sound: 'nuh', words: [{ text:'nest', emoji:'🪺', hindi:'घोंसला' }, { text:'nose', emoji:'👃', hindi:'नाक' }, { text:'net', emoji:'🥅', hindi:'जाल' }] },
+    o: { sound: 'oh', words: [{ text:'orange', emoji:'🍊', hindi:'संतरा' }, { text:'owl', emoji:'🦉', hindi:'उल्लू' }, { text:'ox', emoji:'🐂', hindi:'बैल' }] },
+    p: { sound: 'puh', words: [{ text:'parrot', emoji:'🦜', hindi:'तोता' }, { text:'pen', emoji:'🖊️', hindi:'कलम' }, { text:'pizza', emoji:'🍕', hindi:'पिज़्ज़ा' }] },
+    q: { sound: 'kwuh', words: [{ text:'queen', emoji:'👸', hindi:'रानी' }, { text:'quilt', emoji:'🛏️', hindi:'रजाई' }, { text:'quiz', emoji:'❓', hindi:'पहेली' }] },
+    r: { sound: 'ruh', words: [{ text:'rabbit', emoji:'🐰', hindi:'खरगोश' }, { text:'rain', emoji:'🌧️', hindi:'बारिश' }, { text:'rose', emoji:'🌹', hindi:'गुलाब' }] },
+    s: { sound: 'sss', words: [{ text:'sun', emoji:'☀️', hindi:'सूरज' }, { text:'snake', emoji:'🐍', hindi:'साँप' }, { text:'star', emoji:'⭐', hindi:'तारा' }] },
+    t: { sound: 'tuh', words: [{ text:'tiger', emoji:'🐯', hindi:'बाघ' }, { text:'temple', emoji:'🛕', hindi:'मंदिर' }, { text:'tree', emoji:'🌳', hindi:'पेड़' }] },
+    u: { sound: 'uh', words: [{ text:'umbrella', emoji:'☂️', hindi:'छतरी' }, { text:'up', emoji:'⬆️', hindi:'ऊपर' }, { text:'uniform', emoji:'👔', hindi:'वर्दी' }] },
+    v: { sound: 'vuh', words: [{ text:'van', emoji:'🚐', hindi:'वैन' }, { text:'violin', emoji:'🎻', hindi:'वायलिन' }, { text:'vase', emoji:'🏺', hindi:'फूलदान' }] },
+    w: { sound: 'wuh', words: [{ text:'water', emoji:'💧', hindi:'पानी' }, { text:'watch', emoji:'⌚', hindi:'घड़ी' }, { text:'window', emoji:'🪟', hindi:'खिड़की' }] },
+    x: { sound: 'ks', words: [{ text:'box', emoji:'📦', hindi:'डिब्बा' }, { text:'fox', emoji:'🦊', hindi:'लोमड़ी' }, { text:'six', emoji:'6️⃣', hindi:'छह' }] },
+    y: { sound: 'yuh', words: [{ text:'yak', emoji:'🐃', hindi:'याक' }, { text:'yellow', emoji:'💛', hindi:'पीला' }, { text:'yoga', emoji:'🧘', hindi:'योग' }] },
+    z: { sound: 'zzz', words: [{ text:'zoo', emoji:'🦓', hindi:'चिड़ियाघर' }, { text:'zero', emoji:'0️⃣', hindi:'शून्य' }, { text:'zip', emoji:'🤐', hindi:'ज़िप' }] }
+  };
+  const groups = [
+    { id: 'alpha-1', title: 'Letters A – F', letters: 'abcdef'.split('') },
+    { id: 'alpha-2', title: 'Letters G – L', letters: 'ghijkl'.split('') },
+    { id: 'alpha-3', title: 'Letters M – R', letters: 'mnopqr'.split('') },
+    { id: 'alpha-4', title: 'Letters S – Z', letters: 'stuvwxyz'.split('') }
+  ];
+  return groups.map(g => ({ id: g.id, title: g.title, type: 'alphabet', letters: g.letters.map(l => ({ letter: l, ...data[l] })) }));
+}
+
+/* ═══════════════════════════════════════════════════
+   STATE
+   ═══════════════════════════════════════════════════ */
+let progress = JSON.parse(localStorage.getItem('phonics-progress') || '{}');
+let currentPhaseIndex = 0;
+let currentChapterIndex = 0;
+let quizState = {};
+
+function saveProgress() { localStorage.setItem('phonics-progress', JSON.stringify(progress)); }
+function isChapterComplete(phaseId, chapterId) { return progress[phaseId] && progress[phaseId][chapterId]; }
+function markChapterComplete(phaseId, chapterId) { if (!progress[phaseId]) progress[phaseId] = {}; progress[phaseId][chapterId] = true; saveProgress(); }
+function isPhaseUnlocked(index) { if (index === 0) return true; const prev = PHASES[index - 1]; return prev.chapters.every(ch => isChapterComplete(prev.id, ch.id)); }
+function isPhaseComplete(index) { const p = PHASES[index]; return p.chapters.every(ch => isChapterComplete(p.id, ch.id)); }
+function getOverallProgress() { let t = 0, d = 0; PHASES.forEach(p => p.chapters.forEach(ch => { t++; if (isChapterComplete(p.id, ch.id)) d++; })); return t > 0 ? Math.round((d / t) * 100) : 0; }
+
+/* ═══════════════════════════════════════════════════
+   SPEECH
+   ═══════════════════════════════════════════════════ */
+function speak(text, rate = 0.85) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-IN'; u.rate = rate; u.pitch = 1.15;
+  const voices = window.speechSynthesis.getVoices();
+  const v = voices.find(v => v.lang === 'en-IN') || voices.find(v => v.lang.startsWith('en'));
+  if (v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = () => {}; window.speechSynthesis.getVoices(); }
+
+/* ═══════════════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════════════ */
+function showScreen(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0, 0); }
+function goHome() { renderHome(); showScreen('home-screen'); }
+function goBackToPhase() { openPhase(currentPhaseIndex); }
+
+/* ═══════════════════════════════════════════════════
+   RENDER: HOME
+   ═══════════════════════════════════════════════════ */
+function renderHome() {
+  const pct = getOverallProgress();
+  document.getElementById('overall-progress').style.width = pct + '%';
+  document.getElementById('overall-progress-text').textContent = pct + '% Complete';
+
+  const container = document.getElementById('phases-container');
+  container.innerHTML = PHASES.map((p, i) => {
+    const unlocked = isPhaseUnlocked(i);
+    const complete = isPhaseComplete(i);
+    const statusIcon = complete ? '🌟' : (unlocked ? '👉' : '🔒');
+    const opCls = !unlocked ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer';
+    const borderColor = complete ? '#6CD4A8' : (unlocked ? p.color : '#D4CCE0');
+    const animDelay = i * 0.06;
+
+    return `<div class="card-cute p-4 mb-3.5 flex items-center gap-4 transition-all border-l-[5px] ${opCls} animate-fadeIn" style="border-left-color:${borderColor}; animation-delay:${animDelay}s"
+      onclick="${unlocked ? `openPhase(${i})` : ''}">
+      <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl shrink-0 animate-pulse2" style="background:${p.color}25; color:${p.color}">${p.icon}</div>
+      <div class="flex-1 min-w-0">
+        <h3 class="text-base font-bold truncate">${p.title}</h3>
+        <p class="text-xs text-txt-light mt-0.5">${p.desc}</p>
+      </div>
+      <div class="text-2xl shrink-0">${statusIcon}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER: PHASE (Chapter List)
+   ═══════════════════════════════════════════════════ */
+function openPhase(index) {
+  currentPhaseIndex = index;
+  const phase = PHASES[index];
+  document.getElementById('phase-title').textContent = phase.title;
+
+  const content = document.getElementById('phase-content');
+  content.innerHTML = `
+    <div class="flex flex-col gap-3">
+      ${phase.chapters.map((ch, ci) => {
+        const done = isChapterComplete(phase.id, ch.id);
+        return `<div class="card-cute p-4 flex items-center gap-3 cursor-pointer transition-all ${done ? 'border-l-4 border-success' : ''} animate-fadeIn" style="animation-delay:${ci * 0.05}s"
+          onclick="openLesson(${index}, ${ci})">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-lg font-extrabold text-white shrink-0 shadow-md" style="background:${phase.color}">${ci + 1}</div>
+          <div class="flex-1 min-w-0">
+            <h4 class="text-[0.95rem] font-bold">${ch.title}</h4>
+            <p class="text-xs text-txt-light mt-0.5">${done ? '✨ Completed' : '📖 Tap to learn'}</p>
+          </div>
+          <div class="text-xl">${done ? '🌟' : '📝'}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="mt-5">
+      <button class="grad-btn2 btn-cute w-full text-white py-4 px-9 text-base shadow-lg shadow-candy-green/20" onclick="startPhaseQuiz(${index})">
+        🧠 Take Phase Quiz
+      </button>
+    </div>`;
+  showScreen('phase-screen');
+}
+
+/* ═══════════════════════════════════════════════════
+   RENDER: LESSONS
+   ═══════════════════════════════════════════════════ */
+function openLesson(phaseIndex, chapterIndex) {
+  currentPhaseIndex = phaseIndex; currentChapterIndex = chapterIndex;
+  const phase = PHASES[phaseIndex], chapter = phase.chapters[chapterIndex];
+  document.getElementById('lesson-title').textContent = chapter.title;
+  const area = document.getElementById('lesson-area');
+  if (phase.id === 'phase-1') renderAlphabetLesson(area, chapter);
+  else if (phase.id === 'phase-2') renderCVCLesson(area, chapter, phase);
+  else if (phase.id === 'phase-3') renderBlendLesson(area, chapter, phase);
+  else if (phase.id === 'phase-4') renderDigraphLesson(area, chapter, phase);
+  else renderPatternLesson(area, chapter, phase);
+  showScreen('lesson-screen');
+}
+
+function lessonHeader(title, subtitle, color) {
+  return `<div class="text-white rounded-[28px] p-8 mb-5 shadow-xl relative overflow-hidden" style="background:linear-gradient(135deg, ${color}, ${color}CC)">
+    <div class="absolute top-2 right-4 text-5xl opacity-20 animate-sway">✨</div>
+    <div class="text-3xl font-extrabold leading-tight mb-1">${title}</div>
+    <div class="text-sm opacity-80 mt-1">${subtitle}</div>
+  </div>`;
+}
+
+function navButtons() {
+  return `<div class="flex justify-between mt-7 gap-3">
+    <button class="flex-1 bg-white border-2 border-candy-purple text-candy-purple py-3.5 px-6 rounded-pill text-base font-bold btn-cute" onclick="goBackToPhase()">← Back</button>
+    <button class="flex-1 grad-btn text-white py-3.5 px-6 rounded-pill text-base btn-cute shadow-lg shadow-candy-pink/25" onclick="markAndNext()">Done ✓</button>
+  </div>`;
+}
+
+function wordCard(emoji, word, hindi, onclick) {
+  return `<div class="card-cute py-5 px-3 cursor-pointer transition-all hover:shadow-xl text-center animate-pop" onclick="${onclick}">
+    <div class="text-5xl mb-2 animate-float" style="animation-delay:${Math.random()}s">${emoji}</div>
+    <div class="text-base font-bold text-candy-purple">${word}</div>
+    <div class="text-xs text-txt-light mt-1">${hindi}</div>
+  </div>`;
+}
+
+function renderAlphabetLesson(area, chapter) {
+  const fl = chapter.letters[0];
+  area.innerHTML = `
+    <div class="grad-letter text-white rounded-[28px] p-8 mb-5 shadow-xl relative overflow-hidden" id="letter-detail">
+      <div class="absolute top-2 right-4 text-5xl opacity-20 animate-sway">⭐</div>
+      <div class="text-8xl font-extrabold leading-none mb-1 animate-bounceIn" style="text-shadow:2px 4px 12px rgba(0,0,0,0.2)">${fl.letter.toUpperCase()} ${fl.letter}</div>
+      <div class="text-lg opacity-90 mt-2">Sound: "${fl.sound}"</div>
+      <div class="text-sm opacity-70 mt-1">Tap the speaker to hear it!</div>
+    </div>
+    <button class="grad-speak btn-cute text-white py-4 px-10 text-lg mx-auto my-4 inline-flex items-center gap-2 shadow-lg shadow-candy-pink/30 animate-pulse2" onclick="speakCurrentLetter()">🔊 Listen</button>
+    <div id="letter-examples"></div>
+    <div class="text-base font-bold text-txt-light mt-6 mb-3 text-left flex items-center gap-2">🔡 All Letters</div>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-2" id="letter-grid-nav"></div>
+    ${navButtons()}`;
+  renderLetterExamples(fl);
+  renderLetterGrid(chapter);
+}
+
+let currentLetterData = null;
+
+function renderLetterExamples(ld) {
+  currentLetterData = ld;
+  document.getElementById('letter-examples').innerHTML = `
+    <div class="text-base font-bold text-txt-light mt-5 mb-3 text-left flex items-center gap-2">🎯 Words with "${ld.letter.toUpperCase()}"</div>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-3">
+      ${ld.words.map(w => wordCard(w.emoji, highlightLetter(w.text, ld.letter), w.hindi, `speak('${w.text}'); partySparkle(this)`)).join('')}
+    </div>`;
+}
+
+function renderLetterGrid(chapter) {
+  const grid = document.getElementById('letter-grid-nav');
+  grid.innerHTML = chapter.letters.map(l =>
+    `<div class="letter-tile bg-white border-2 border-purple-200 rounded-2xl py-3 px-1 text-xl font-extrabold cursor-pointer transition-all text-center min-h-[52px] flex items-center justify-center text-candy-purple hover:border-candy-purple" onclick="switchLetter('${l.letter}', this)" data-letter="${l.letter}">
+      ${l.letter.toUpperCase()}
+    </div>`
+  ).join('');
+  const first = grid.querySelector('.letter-tile');
+  first.style.background = '#B47AEA'; first.style.color = 'white'; first.style.borderColor = '#B47AEA';
+}
+
+function switchLetter(letter, el) {
+  const chapter = PHASES[currentPhaseIndex].chapters[currentChapterIndex];
+  const ld = chapter.letters.find(l => l.letter === letter);
+  if (!ld) return;
+  document.querySelectorAll('.letter-tile').forEach(t => { t.style.background = ''; t.style.color = ''; t.style.borderColor = ''; });
+  el.style.background = '#B47AEA'; el.style.color = 'white'; el.style.borderColor = '#B47AEA';
+  document.getElementById('letter-detail').innerHTML = `
+    <div class="absolute top-2 right-4 text-5xl opacity-20 animate-sway">⭐</div>
+    <div class="text-8xl font-extrabold leading-none mb-1 animate-bounceIn" style="text-shadow:2px 4px 12px rgba(0,0,0,0.2)">${ld.letter.toUpperCase()} ${ld.letter}</div>
+    <div class="text-lg opacity-90 mt-2">Sound: "${ld.sound}"</div>
+    <div class="text-sm opacity-70 mt-1">Tap the speaker to hear it!</div>`;
+  renderLetterExamples(ld);
+  speak(ld.sound, 0.7);
+  partySparkle(el);
+}
+
+function speakCurrentLetter() {
+  if (currentLetterData) {
+    speak(currentLetterData.sound, 0.7);
+    setTimeout(() => speak(`${currentLetterData.letter}, for ${currentLetterData.words[0].text}`), 800);
+  }
+}
+function highlightLetter(word, letter) {
+  const idx = word.toLowerCase().indexOf(letter.toLowerCase());
+  if (idx === -1) return word;
+  return word.slice(0, idx) + `<span class="ex-highlight">${word[idx]}</span>` + word.slice(idx + 1);
+}
+
+function renderCVCLesson(area, chapter, phase) {
+  area.innerHTML = `${lessonHeader(chapter.title, 'Tap each word to hear it!', phase.color)}
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-3">
+      ${chapter.items.map(item => wordCard(item.emoji, item.text, item.hindi, `speak('${item.text}'); partySparkle(this)`)).join('')}
+    </div>
+    ${buildWordBuilder(chapter)}
+    ${navButtons()}`;
+  initWordBuilder(chapter);
+}
+
+function renderBlendLesson(area, chapter, phase) {
+  area.innerHTML = `${lessonHeader(chapter.title, 'Two consonants blend together!', phase.color)}
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(100px,1fr))] gap-3 mt-4">
+      ${chapter.items.map(item => `
+        <div class="card-cute py-4 px-2.5 cursor-pointer transition-all text-center animate-pop" onclick="speak('${item.blend}... ${item.word}'); partySparkle(this)">
+          <div class="text-2xl font-extrabold text-candy-purple">${item.blend}</div>
+          <div class="text-3xl my-1.5 animate-float" style="animation-delay:${Math.random()}s">${item.emoji}</div>
+          <div class="text-xs text-txt-light font-semibold">${item.word}</div>
+        </div>
+      `).join('')}
+    </div>
+    ${navButtons()}`;
+}
+
+function renderDigraphLesson(area, chapter, phase) {
+  area.innerHTML = `${lessonHeader(chapter.title, 'Two letters, one sound!', phase.color)}
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-3">
+      ${chapter.items.map(item => wordCard(item.emoji, `<span class="ex-highlight">${item.digraph}</span>${item.word.slice(item.word.indexOf(item.digraph) + item.digraph.length)}`, item.hindi, `speak('${item.digraph}... ${item.word}'); partySparkle(this)`)).join('')}
+    </div>
+    ${navButtons()}`;
+}
+
+function renderPatternLesson(area, chapter, phase) {
+  area.innerHTML = `${lessonHeader(chapter.title, 'Listen carefully to the vowel sound!', phase.color)}
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-3">
+      ${chapter.items.map(item => `
+        <div class="card-cute py-5 px-3 cursor-pointer transition-all text-center animate-pop" onclick="speak('${item.word}'); partySparkle(this)">
+          <div class="text-5xl mb-2 animate-float" style="animation-delay:${Math.random()}s">${item.emoji}</div>
+          <div class="text-base font-bold text-candy-purple">${highlightPattern(item.word, item.pattern)}</div>
+          <div class="text-xs text-txt-light mt-1">${item.hindi}</div>
+          <div class="text-[0.7rem] text-candy-pink mt-1 font-bold bg-pink-50 rounded-full px-2 py-0.5 inline-block">${item.pattern}</div>
+        </div>
+      `).join('')}
+    </div>
+    ${navButtons()}`;
+}
+
+function highlightPattern(word, pattern) {
+  if (pattern.includes('_')) {
+    const parts = pattern.split('_');
+    const regex = new RegExp(`(${parts[0]})(\\w)(${parts[1]})`, 'i');
+    return word.replace(regex, '<span class="ex-highlight">$1</span>$2<span class="ex-highlight">$3</span>');
+  }
+  const idx = word.toLowerCase().indexOf(pattern.toLowerCase());
+  if (idx === -1) return word;
+  return word.slice(0, idx) + `<span class="ex-highlight">${word.slice(idx, idx + pattern.length)}</span>` + word.slice(idx + pattern.length);
+}
+
+/* ═══════════════════════════════════════════════════
+   WORD BUILDER
+   ═══════════════════════════════════════════════════ */
+let wbTarget = '', wbCurrent = [];
+
+function buildWordBuilder(chapter) {
+  return `<div class="card-cute p-5 mt-5" id="word-builder-area">
+    <div class="text-base font-bold mb-3 flex items-center gap-2">🧱 Build the word!</div>
+    <div class="flex gap-2 justify-center mb-4" id="wb-slots"></div>
+    <div class="flex gap-2 justify-center flex-wrap" id="wb-letters"></div>
+    <div class="mt-3 text-base font-bold min-h-[30px]" id="wb-feedback"></div>
+  </div>`;
+}
+
+function initWordBuilder(chapter) {
+  const item = chapter.items[Math.floor(Math.random() * chapter.items.length)];
+  wbTarget = item.text; wbCurrent = [];
+  const scrambled = wbTarget.split('').sort(() => Math.random() - 0.5);
+  const extra = 'bcdfghjklmnprstvwxyz'.split('').filter(c => !wbTarget.includes(c));
+  const letters = [...scrambled, extra[Math.floor(Math.random() * extra.length)]].sort(() => Math.random() - 0.5);
+  document.getElementById('wb-slots').innerHTML = wbTarget.split('').map(() => `<div class="wb-slot w-[50px] h-14 border-[3px] border-dashed border-candy-purple/40 rounded-2xl flex items-center justify-center text-2xl font-extrabold text-candy-purple transition-all"></div>`).join('');
+  document.getElementById('wb-letters').innerHTML = letters.map((l, i) => `<button class="wb-letter w-12 h-12 grad-wb text-white border-none rounded-2xl text-xl font-extrabold cursor-pointer transition-transform active:scale-90 shadow-md shadow-candy-pink/20" onclick="wbAddLetter('${l}', ${i}, this)">${l}</button>`).join('');
+  document.getElementById('wb-feedback').textContent = `Hint: ${item.emoji}`;
+  document.getElementById('wb-feedback').className = 'mt-3 text-base font-bold min-h-[30px] text-txt-light';
+}
+
+function wbAddLetter(letter, index, btn) {
+  if (wbCurrent.length >= wbTarget.length) return;
+  wbCurrent.push(letter);
+  btn.classList.add('opacity-30', 'pointer-events-none');
+  const slots = document.querySelectorAll('.wb-slot');
+  const slot = slots[wbCurrent.length - 1];
+  slot.textContent = letter;
+  slot.classList.remove('border-dashed');
+  slot.classList.add('border-solid', 'border-candy-purple', 'bg-purple-50');
+  partySparkle(slot);
+  if (wbCurrent.length === wbTarget.length) {
+    const fb = document.getElementById('wb-feedback');
+    if (wbCurrent.join('') === wbTarget) {
+      fb.innerHTML = '🎉 Correct! Great job!'; fb.className = 'mt-3 text-base font-bold min-h-[30px] text-success';
+      speak(wbTarget);
+      partyConfettiEl(document.getElementById('word-builder-area'));
+    } else {
+      fb.innerHTML = `Oops! The word is "<b>${wbTarget}</b>" 🔄`; fb.className = 'mt-3 text-base font-bold min-h-[30px] text-candy-red';
+      setTimeout(() => { wbCurrent = []; document.querySelectorAll('.wb-slot').forEach(s => { s.textContent = ''; s.classList.add('border-dashed'); s.classList.remove('border-solid', 'border-candy-purple', 'bg-purple-50'); }); document.querySelectorAll('.wb-letter').forEach(b => b.classList.remove('opacity-30', 'pointer-events-none')); fb.textContent = '💪 Try again!'; }, 1500);
+    }
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   MARK COMPLETE & NAVIGATE
+   ═══════════════════════════════════════════════════ */
+function markAndNext() {
+  const phase = PHASES[currentPhaseIndex], chapter = phase.chapters[currentChapterIndex];
+  markChapterComplete(phase.id, chapter.id);
+  partyConfettiEl(document.querySelector('.grad-btn'));
+  if (currentChapterIndex < phase.chapters.length - 1) openLesson(currentPhaseIndex, currentChapterIndex + 1);
+  else openPhase(currentPhaseIndex);
+}
+
+/* ═══════════════════════════════════════════════════
+   QUIZ ENGINE
+   ═══════════════════════════════════════════════════ */
+function startPhaseQuiz(phaseIndex) {
+  currentPhaseIndex = phaseIndex;
+  quizState = { phaseIndex, questions: generateQuizQuestions(PHASES[phaseIndex]), current: 0, score: 0, answers: [] };
+  renderQuizQuestion(); showScreen('quiz-screen');
+}
+
+function generateQuizQuestions(phase) {
+  const questions = [], allWords = [];
+  if (phase.id === 'phase-1') {
+    phase.chapters.forEach(ch => ch.letters.forEach(l => l.words.forEach(w => allWords.push({ text: w.text, letter: l.letter, sound: l.sound }))));
+    for (let i = 0; i < Math.min(8, allWords.length); i++) {
+      const w = allWords[Math.floor(Math.random() * allWords.length)]; const cl = w.letter.toUpperCase();
+      const wl = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').filter(c => c !== cl);
+      questions.push({ type: 'pick-letter', prompt: `What letter does "${w.text}" start with?`, display: w.text, correct: cl, options: shuffle([cl, ...shuffle(wl).slice(0, 3)]), speakText: w.text });
+    }
+  } else if (phase.id === 'phase-2') {
+    phase.chapters.forEach(ch => ch.items.forEach(item => allWords.push(item)));
+    for (let i = 0; i < Math.min(8, allWords.length); i++) {
+      const w = allWords.splice(Math.floor(Math.random() * allWords.length), 1)[0];
+      const wo = shuffle(phase.chapters.flatMap(c => c.items).filter(x => x.text !== w.text)).slice(0, 3).map(x => x.text);
+      questions.push({ type: 'pick-word', prompt: 'Which word matches?', display: w.emoji, correct: w.text, options: shuffle([w.text, ...wo]), speakText: w.text });
+    }
+  } else if (phase.id === 'phase-3') {
+    phase.chapters.forEach(ch => ch.items.forEach(item => allWords.push(item)));
+    for (let i = 0; i < Math.min(8, allWords.length); i++) {
+      const w = allWords.splice(Math.floor(Math.random() * allWords.length), 1)[0];
+      const wb = shuffle([...new Set(phase.chapters.flatMap(c => c.items.map(x => x.blend)))].filter(b => b !== w.blend)).slice(0, 3);
+      questions.push({ type: 'pick-blend', prompt: `What blend does "${w.word}" start with?`, display: `${w.emoji} ${w.word}`, correct: w.blend, options: shuffle([w.blend, ...wb]), speakText: w.word });
+    }
+  } else if (phase.id === 'phase-4') {
+    phase.chapters.forEach(ch => ch.items.forEach(item => allWords.push(item)));
+    for (let i = 0; i < Math.min(8, allWords.length); i++) {
+      const w = allWords.splice(Math.floor(Math.random() * allWords.length), 1)[0];
+      const wd = shuffle([...new Set(phase.chapters.flatMap(c => c.items.map(x => x.digraph)))].filter(d => d !== w.digraph)).slice(0, 3);
+      questions.push({ type: 'pick-digraph', prompt: `What special sound is in "${w.word}"?`, display: `${w.emoji} ${w.word}`, correct: w.digraph, options: shuffle([w.digraph, ...wd]), speakText: w.word });
+    }
+  } else {
+    phase.chapters.forEach(ch => ch.items.forEach(item => allWords.push(item)));
+    for (let i = 0; i < Math.min(8, allWords.length); i++) {
+      const w = allWords.splice(Math.floor(Math.random() * allWords.length), 1)[0];
+      const wp = shuffle([...new Set(phase.chapters.flatMap(c => c.items.map(x => x.pattern)))].filter(p => p !== w.pattern)).slice(0, 3);
+      while (wp.length < 3) wp.push('??');
+      questions.push({ type: 'pick-pattern', prompt: `What sound pattern is in "${w.word}"?`, display: `${w.emoji} ${w.word}`, correct: w.pattern, options: shuffle([w.pattern, ...wp]), speakText: w.word });
+    }
+  }
+  return questions.slice(0, 8);
+}
+
+function renderQuizQuestion() {
+  const { questions, current } = quizState;
+  if (current >= questions.length) { showQuizResult(); return; }
+  const q = questions[current];
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="flex gap-2 mb-5 justify-center">
+      ${questions.map((_, i) => {
+        let cls = 'w-3.5 h-3.5 rounded-full bg-purple-100 transition-all';
+        if (i === current) cls = 'w-4 h-4 rounded-full bg-candy-purple scale-110 shadow-md';
+        else if (i < current) cls = `w-3.5 h-3.5 rounded-full ${quizState.answers[i] ? 'bg-success' : 'bg-candy-red'}`;
+        return `<div class="${cls}"></div>`;
+      }).join('')}
+    </div>
+    <div class="card-cute p-6 mb-5 text-center">
+      <div class="text-lg font-bold mb-2">${q.prompt}</div>
+      <div class="text-6xl font-extrabold text-candy-purple animate-bounceIn">${q.display}</div>
+      <button class="bg-candy-blue border-none text-white w-14 h-14 rounded-full text-2xl cursor-pointer mx-auto mt-3 flex items-center justify-center shadow-lg shadow-candy-blue/30 animate-pulse2" onclick="speak('${q.speakText}')" aria-label="Listen">🔊</button>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      ${q.options.map((opt, i) => `
+        <div class="quiz-option card-cute border-[3px] border-purple-100 py-5 px-3 text-xl font-bold cursor-pointer transition-all text-center text-candy-purple" onclick="answerQuiz(${i}, '${opt}', this)">${opt}</div>
+      `).join('')}
+    </div>
+    <div class="text-center mt-4 text-sm text-txt-light animate-pulse2">${randomCheer()}</div>`;
+  speak(q.speakText);
+}
+
+function answerQuiz(index, answer, el) {
+  const q = quizState.questions[quizState.current];
+  const ok = answer === q.correct;
+  quizState.answers.push(ok);
+  if (ok) { quizState.score++; partySparkle(el); }
+  if (ok) { el.style.borderColor = '#6CD4A8'; el.style.background = '#E8FFF5'; el.style.color = '#2D9B73'; }
+  else { el.style.borderColor = '#FF7E7E'; el.style.background = '#FFF0F0'; el.style.color = '#E55555'; el.classList.add('animate-shake'); }
+  if (!ok) document.querySelectorAll('.quiz-option').forEach(o => { if (o.textContent.trim() === q.correct) { o.style.borderColor = '#6CD4A8'; o.style.background = '#E8FFF5'; o.style.color = '#2D9B73'; } });
+  document.querySelectorAll('.quiz-option').forEach(o => o.style.pointerEvents = 'none');
+  setTimeout(() => { quizState.current++; renderQuizQuestion(); }, 1200);
+}
+
+function showQuizResult() {
+  const { score, questions, phaseIndex } = quizState;
+  const total = questions.length, pct = Math.round((score / total) * 100), phase = PHASES[phaseIndex];
+  let emoji, message;
+  if (pct >= 80) { emoji = '🏆'; message = "Amazing! You're a Phonics Star!"; phase.chapters.forEach(ch => markChapterComplete(phase.id, ch.id)); setTimeout(() => partyConfettiScreen(), 300); }
+  else if (pct >= 50) { emoji = '⭐'; message = 'Good job! Keep practising!'; }
+  else { emoji = '💪'; message = "Keep trying! You'll get better!"; }
+  const stars = pct >= 80 ? '⭐⭐⭐' : (pct >= 50 ? '⭐⭐' : '⭐');
+  document.getElementById('result-area').innerHTML = `
+    <div class="text-8xl mb-4 animate-bounceIn">${emoji}</div>
+    <h2 class="text-3xl font-extrabold mb-2">${message}</h2>
+    <div class="text-lg text-txt-light mb-1.5">${score} out of ${total} correct (${pct}%)</div>
+    <div class="text-4xl mb-6 animate-pulse2">${stars}</div>
+    ${pct >= 80 ? '<p class="text-success font-bold mb-5 text-lg">Phase Complete! 🎉🌈</p>' : ''}
+    <button class="grad-btn btn-cute text-white py-4 px-10 text-base shadow-lg shadow-candy-pink/25 m-1.5" onclick="startPhaseQuiz(${phaseIndex})">🔄 Try Again</button>
+    <button class="bg-white border-2 border-candy-purple text-candy-purple py-3.5 px-8 rounded-pill text-base font-bold btn-cute m-1.5" onclick="goHome()">🏠 Home</button>`;
+  showScreen('result-screen');
+}
+
+/* ═══════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════ */
+function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function resetProgress() { if (confirm('Reset all progress? This cannot be undone.')) { progress = {}; localStorage.removeItem('phonics-progress'); renderHome(); } }
+
+renderHome();
+</script>
+</body>
+</html>
